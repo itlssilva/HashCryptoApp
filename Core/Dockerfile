@@ -9,7 +9,7 @@ EXPOSE 8081
 FROM mcr.microsoft.com/dotnet/sdk:9.0-alpine AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Core/src/HashCrypto.Api/HashCrypto.Api.csproj", "HashCrypto.Api/"]
+COPY ["src/HashCrypto.Api/HashCrypto.Api.csproj", "HashCrypto.Api/"]
 RUN dotnet restore "./HashCrypto.Api/HashCrypto.Api.csproj"
 COPY . .
 WORKDIR "/src/Core/src/HashCrypto.Api"

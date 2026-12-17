@@ -12,7 +12,7 @@ WORKDIR /src
 COPY ["src/HashCrypto.Api/HashCrypto.Api.csproj", "HashCrypto.Api/"]
 RUN dotnet restore "./HashCrypto.Api/HashCrypto.Api.csproj"
 COPY . .
-WORKDIR "/src/Core/src/HashCrypto.Api"
+WORKDIR "/src/HashCrypto.Api"
 RUN dotnet build "./HashCrypto.Api.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
 FROM build AS publish
